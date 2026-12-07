@@ -1,0 +1,33 @@
+name: main
+
+on:
+  push:
+  pull_request:
+  
+jobs:
+  test_linux:
+    runs-on: ubuntu-latest
+    steps:
+          - uses: actions/checkout@v4
+          - uses: actions/setup-python@v5
+            with:
+              python-version: '3.x'
+
+          - name: Run unit-tests
+            run: |
+              cd test/
+              python -m unittest rectangle.py
+              python -m unittest circle.py
+  test_windows:
+    runs-on: windows-latest
+    steps:
+          - uses: actions/checkout@v4
+          - uses: actions/setup-python@v5
+            with:
+              python-version: '3.x'
+
+          - name: Run unit-tests
+            run: |
+              cd test/
+              python.exe -m unittest rectangle.py
+              python.exe -m unittest circle.py
